@@ -18,7 +18,11 @@ InvenioRDM consists of:
 
 - a CLI tool, [invenio-cli](https://github.com/inveniosoftware/invenio-cli)
 - an instance template, [cookiecutter-invenio-rdm](https://github.com/inveniosoftware/cookiecutter-invenio-rdm)
-- an application, [invenio-app-rdm](https://github.com/inveniosoftware/invenio-app-rdm)
+- an application: the combination of an instance template,
+  [cookiecutter-invenio-rdm](https://github.com/inveniosoftware/cookiecutter-invenio-rdm)
+  and the main module
+  [invenio-app-rdm](https://github.com/inveniosoftware/invenio-app-rdm)
+  collecting and configuring the others
 - [many modules](../modules.md)
 
 ### Tool versioning
@@ -29,80 +33,145 @@ The `invenio-cli` tool is intended to be able to work with many different applic
 
 The instance template (cookiecutter-invenio-rdm) and the application (invenio-app-rdm) are together considered the application and therefore versioned together.
 
+More precisely, each major release of invenio-app-rdm gets a matching branch in
+cookiecutter-invenio-rdm. For example, when invenio-app-rdm v14.0.0 is released,
+a v14.0 branch is created in cookiecutter-invenio-rdm. Running invenio-cli init
+rdm -c v14.0 uses this branch to set up a new InvenioRDM instance.
+
+A new major version of invenio-app-rdm is released once a year (see the
+[maintenance-policy](../../releases/maintenance-policy.md)). Because
+invenio-app-rdm is the product package for InvenioRDM, its major versions follow
+InvenioRDM's major releases, and its versioning differs slightly from other
+packages.
+
+Development happens on master through beta releases (betaXX.devXX tags).
+Semantic versioning is applied at the beta level: during development, a breaking
+change bumps the beta version, not the major version. The major version is only
+bumped at the end of the release cycle, when the new InvenioRDM version is
+released.
+
+Bumps to the minor and patch versions of a major InvenioRDM version are applied
+on its corresponding maintenance branch in invenio-app-rdm. For example, for
+InvenioRDM v14, we use the branch `maint-v14.x`. Commits are typically
+backported from the `master` branch onto that maintenance branch and release
+commits are submitted to that branch directly.
+
 The application locks each dependent module to their major-level versions so that patches can be distributed without breaking compatibility.
 
 ### Module versioning
 
 Each module (e.g. invenio-rdm-records, invenio-records, ...) is versioned independently. Each module MUST follow semantic versioning, so that the application can lock the module version to the major-level release.
 
-## Release checklist
+### Module releases
 
-### Initial iteration
+This section covers releases of individual modules made outside an official
+InvenioRDM release. Product releases follow a separate process, described in
+[Product release](#product-release).
 
-In the beginning of each iteration we start by releasing new development versions of the below modules in the order specified:
+The release policy for Invenio modules rests on four rules:
 
-- flask-resources [GitHub](https://github.com/inveniosoftware/flask-resources) (if needed)
-- marshmallow-utils [GitHub](https://github.com/inveniosoftware/marshmallow-utils) (if needed)
-- invenio-records-permissions [GitHub](https://github.com/inveniosoftware/invenio-records-permissions) (if needed)
-- invenio-records-resources [GitHub](https://github.com/inveniosoftware/invenio-records-resources)
-    - bump flask-resources
-    - bump marshmallow-utils
-    - bump invenio-records-permissions
-- invenio-users-resources [Github](https://github.com/inveniosoftware/invenio-users-resources)
-    - bump invenio-administration
-    - bump invenio-records-resources
-- invenio-drafts-resources [GitHub](https://github.com/inveniosoftware/invenio-drafts-resources)
-    - bump invenio-records-resources
-- invenio-vocabularies [GitHub](https://github.com/inveniosoftware/invenio-vocabularies)
-    - bump invenio-records-resources
-- invenio-requests [GitHub](https://github.com/inveniosoftware/invenio-requests)
-    - bump invenio-records-resources
-- invenio-administration [GitHub](https://github.com/inveniosoftware/invenio-administration)
-    - bump invenio-records-resources
-    - bump invenio-vocabularies
-- invenio-communities [GitHub](https://github.com/inveniosoftware/invenio-communities)
-    - bump invenio-administration
-    - bump invenio-requests
-    - bump invenio-vocabularies
-- invenio-rdm-records [GitHub](https://github.com/inveniosoftware/invenio-rdm-records)
-    - bump invenio-administration
-    - bump invenio-drafts-resources
-    - bump invenio-vocabularies
-    - bump invenio-communities
-- react-invenio-forms [GitHub](https://github.com/inveniosoftware/react-invenio-forms)
-- react-invenio-deposit [GitHub](https://github.com/inveniosoftware/react-invenio-deposit)
-    - bump react-invenio-forms
-- invenio-app-rdm [GitHub](https://github.com/inveniosoftware/invenio-app-rdm)
-    - bump invenio-rdm-records
-    - bump react-invenio-deposit
-    - bump react-invenio-forms
-- cookiecutter-invenio-rdm [GitHub](https://github.com/inveniosoftware/cookiecutter-invenio-rdm)
-    - bump invenio-app-rdm
+    1.) Follow semver as closely as possible.
+    2.) Never introduce breaking changes into a currently released InvenioRDM version.
+    3.) Treat a dependency update that leaves the package’s API unchanged as a minor bump.
+    4.) Trigger a major bump release chain after a feature freeze.
 
-For modules in `v0.X.Y`, the new version is `v0.(X+1).0`.
+Rules (1) and (2) are axioms. Rule (3) follows from (1), and rule (4) follows
+from (2).
 
-For modules in `vX.Y.Z`, the new version is `v(X+1).0.0.dev0`.
+(1) Breaking changes are introduced only by releasing a new major version. For
+more information about semver, see semver.org.
 
-### Pre-release
+(2) To keep breaking changes out of a currently released InvenioRDM version,
+major versions are released and major bump chains are started. The chains
+continue until they reach packages whose version already lies outside the range
+of the current InvenioRDM version.
 
-- Ensure all dependent modules have been released.
-- Release invenio-app-rdm (removing the pre-release suffix - e.g. `dev0`).
-- cookiecutter-invenio-rdm:
-    - Merge everything to `master`.
-    - Create a new version branch from `master` using the pattern `vX.Y` (e.g., if Invenio-App-RDM is v1.0.0, then the branch should be named `v1.0`).
-- Write release notes on https://github.com/inveniosoftware/docs-invenio-rdm and merge them onto the master branch. Check the [dev site](https://inveniordm-dev.docs.cern.ch).
+(3) A major version is released only when the public API of the package itself
+breaks. Such a break can originate in the package’s own code or in one of its
+dependencies. If a dependency receives a major bump but the package’s public API
+stays the same, only a minor version is released.
 
-### Release
+(4) A major bump release chain starts at invenio-i18n and includes every package
+that depends on it. This makes the hard cut easier to communicate: the packages
+used by one major InvenioRDM release are clearly separated from those used by
+the next. The approach also removes the need to explain to everyone how a major
+version should be handled after the feature freeze, and it simplifies follow-up
+releases after the freeze.
 
-The final steps to release the new modules and source code are to release invenio-cli and reset the documentation's `production` branch to the `master` one. Releasing invenio-cli, will make all new installation use the latest released packages.
+## Product release
 
-- invenio-cli:
-    - Update cookiecutter-invenio-rdm branch version in the source code.
-    - Bump version of invenio-cli and release.
-- docs-invenio-rdm:
-    - Do a final pass on the new version's release notes.
-    - Update if need be the release announcement on the [homepage of this site](../../index.md).
-    - Reset `production` by cutting from the `master` branch.
+The product is InvenioRDM, represented by the `invenio-app-rdm` package. Its
+major version is the InvenioRDM major version. Several `inveniosoftware`
+packages are tightly coupled to InvenioRDM and follow its release cycle.
+
+### Release cycle
+
+The release cycle starts right after a major release and runs for one year:
+| When                   | Phase                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------    |
+| August – March         | Development and feature discussions                                                                                                                               |
+| April                  | RFCs and discussions are finalized. Features started after this point are moved to the next major release, since there would not be enough time to complete them. |
+| June (first two weeks) | Feature freeze; the translation window opens                                                                                                                      |
+| July (first two weeks) | Major release                                                                                                                                                     |
+|                        |                                                                                                                                                                   |
+
+### Feature freeze
+
+At the feature freeze:
+
+1. Every package with a translations directory is released as a new major
+   version, along with every package that depends on it. This creates a clear
+   boundary in all packages between one InvenioRDM major version and the next.
+2. Each of these packages gets a `maint-vX.0` branch from that release. This
+   branch holds the version that will ship with the upcoming InvenioRDM release.
+3. The translatable strings are pushed to Transifex from the `maint-vX.0`
+   branches. This opens the translation window, which closes at the major
+   release.
+
+!!! warning
+
+    After the feature freeze, the next release from `master/main` of these packages
+    is always a new major version, even if it contains no changes at all. This
+    is done directly after the feature freeze. This intentionally departs from
+    SemVer and acts as a failsafe: development on `master/main` can continue,
+    including breaking changes, without any new feature, fix or breaking change
+    reaching the InvenioRDM version being released. Changes for that version go
+    through the `maint-vX.0` branches.
+
+### Steps
+
+TODO: this has to be updated
+
+- [feature freeze] create maint branch
+    - invenio-vocabularies [GitHub](https://github.com/inveniosoftware/invenio-vocabularies)
+    - invenio-requests [GitHub](https://github.com/inveniosoftware/invenio-requests)
+    - invenio-administration [GitHub](https://github.com/inveniosoftware/invenio-administration)
+    - invenio-communities [GitHub](https://github.com/inveniosoftware/invenio-communities)
+    - invenio-rdm-records [GitHub](https://github.com/inveniosoftware/invenio-rdm-records)
+    - invenio-app-rdm [GitHub](https://github.com/inveniosoftware/invenio-app-rdm)
+
+- [feature freeze] release on master new major version
+    - invenio-vocabularies [GitHub](https://github.com/inveniosoftware/invenio-vocabularies)
+    - invenio-requests [GitHub](https://github.com/inveniosoftware/invenio-requests)
+    - invenio-administration [GitHub](https://github.com/inveniosoftware/invenio-administration)
+    - invenio-communities [GitHub](https://github.com/inveniosoftware/invenio-communities)
+    - invenio-rdm-records [GitHub](https://github.com/inveniosoftware/invenio-rdm-records)
+
+- [feature freeze] release bX.devY
+    - invenio-app-rdm [GitHub](https://github.com/inveniosoftware/invenio-app-rdm)
+
+- [feature freeze] release release candidate
+    - invenio-app-rdm [GitHub](https://github.com/inveniosoftware/invenio-app-rdm)
+
+- [release] cookiecutter-invenio-rdm
+    - create next major branch
+
+- [release] invenio-cli:
+    - Update default cookiecutter branch [here](https://github.com/inveniosoftware/invenio-cli/blob/master/invenio_cli/helpers/cookiecutter_wrapper.py#L69))
+
+- [release] invenio-app-rdm
+    - release vX.0.0 on maint-vX.0 branch
+
 
 ### Post-release
 
@@ -138,10 +207,13 @@ git tag vX.Y.Z
 git push upstream vX.Y.Z
 ```
 
-## Maintenance releases
+## Maintenance workflow
+
+Bugfixes and features are developed from and merged into the master branch.
+Then, they are backported to the `maint-vX.Y` branch.
 
 Maintenance releases follow the same workflow as a new version release. You
-only need to replace `master` with `maint-x.y` branches.
+only need to replace `master` with `maint-vX.Y` branches.
 
 !!! warning PyPI releases are immediately picked up
 
