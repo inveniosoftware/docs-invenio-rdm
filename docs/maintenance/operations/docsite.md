@@ -1,7 +1,7 @@
 # InvenioRDM Docs site
 
-The documentation site is built with [MkDocs](https://www.mkdocs.org/) from the
-[docs-invenio-rdm](https://github.com/inveniosoftware/docs-invenio-rdm) GitHub repository.
+This very InvenioRDM documentation site is built from the
+[docs-invenio-rdm](https://github.com/inveniosoftware/docs-invenio-rdm) GitHub repository. This page explains how its branches relate to the documentation sites published, and what the workflows to follow are.
 
 ## Sites and branches
 
