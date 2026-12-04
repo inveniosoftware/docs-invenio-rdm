@@ -28,6 +28,7 @@ with a new API endpoint dedicated to the administration panel moderation request
 
 ## Deprecations
 
+- Python 3.9 and 3.10 are officially out of support. InvenioRDM v14.0 targeted Python 3.14 without guarantees about other versions. In v15, Invenio modules will adopt a strict Python 3.11 minimum and InvenioRDM-specific modules will adopt Python 3.14 as a hard minimum.
 - The `api_endpoint` field of any class inheriting from `AdminResourceBaseView` of [invenio-administration](https://github.com/inveniosoftware/invenio-administration) is deprecated in favor of the `api_endpoint_name` field. The previous field hardcoded a URL; whereas, the new field lets the developer pass the endpoint name instead to avoid all issues with hardcoding a URL (duplication, drift from configuration...).
 
 ## Upgrading from v14.0 to v14.1
