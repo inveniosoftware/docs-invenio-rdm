@@ -26,6 +26,22 @@ ALTCHA replaces Google reCAPTCHA:
 
 See the [Captcha documentation](../../operate/customize/captcha.md) for more information.
 
+### Geolocation services
+
+InvenioRDM finds the country of a visitor from their IP address, for usage statistics events and for login sessions.
+
+- **Fresh data by default**: the country is found with [IPtoCC](https://github.com/roniemartinez/IPToCC), which bundles country data from the Regional Internet Registries and is released daily. Nothing needs to be set up.
+- **Replaces `maxminddb-geolite2`**: the old package used a database from 2018 that was never updated.
+- **Optional database file**: for more precise results, set `ACCOUNTS_GEOIP_DB_PATH` to a country-level database file in the MMDB format.
+
+See the [Geolocation services documentation](../../operate/customize/geolocation-services.md) for how to choose between the two methods and how to configure them.
+
+### New documentation for operators
+
+- [First configuration](../../operate/first-configuration.md): the settings to define when you set up a new instance.
+- [Security hardening](../../operate/ops/hardening.md): a checklist to go through before going live, and when you upgrade.
+- [Rate limiting](../../operate/customize/rate-limiting.md): the default limits, which are enabled by default, and how to change them.
+
 ## Deprecations
 
 - The reCAPTCHA settings `RECAPTCHA_PUBLIC_KEY` and `RECAPTCHA_PRIVATE_KEY` are deprecated. If they are set, ALTCHA is enabled automatically and a warning is logged. Support for them will be removed in a future release. See the [upgrade guide](./upgrade-v15.0.md#switch-from-recaptcha-to-altcha).
