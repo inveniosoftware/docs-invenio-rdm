@@ -38,7 +38,7 @@ This document provides a reference guide for all the attributes available to `in
 | **url**                    |            | *view's 'name'*                         | url used to route the view.                                                                                 |
 | **resource_config**        | *required* |                                         | used to retrieve the resource (name of the resource attribute of the flask extension - available in ext.py) |
 | **pid_path**               |            | *pid_path*                              | used for accessing the unique identifier of a resource                                                      |
-| **api_endpoint**           | *required* |                                         | used to indicate API endpoint of update the resource                                                        |
+| **api_endpoint_name**      | *required* |                                         | used to indicate API endpoint of update the resource                                                        |
 | **title**                  | *required* | *"Resource details"*                    | displays a title in the view page.                                                                          |
 | **list_view_name**         | *required* |                                         | name of the resource's list view name, enables  navigation between detail view and list view.               |
 | **form_fields**            | *required* |                                         | fields to be displayed  in the detail form.                                                                 |
@@ -52,33 +52,33 @@ This document provides a reference guide for all the attributes available to `in
 
 ### Attributes
 
-| Attribute           | Required   | Default                                | Description                                                                                                 |
-|---------------------|------------|----------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| **name**            |            | *view class name*                      | view's name used by Flask to create routing                                                                 |
-| **url**             |            | *view's 'name'*                        | url used to route the view.                                                                                 |
-| **resource_config** | *required* |                                        | used to retrieve the resource (name of the resource attribute of the flask extension - available in ext.py) |
-| **pid_path**        |            | *pid*                                  | used for accessing the unique identifier of a resource                                                      |
-| **api_endpoint**    | *required* |                                        | used to execute POST request.                                                                               |
-| **title**           | *required* |                                        | displays a title in the view page.                                                                          |
-| **list_view_name**  | *required* |                                        | name of the resource's list view name, enables  navigation between create modal and list view.              |
-| **form_fields**     | *required* |                                        | fields to be displayed  in the creation form.                                                               |
-| **template**        |            | *"invenio_administration/create.html"* | template to be rendered for the view. Can be overridden by a custom template.                               |
+| Attribute             | Required   | Default                                | Description                                                                                                 |
+| --------------------- | ---------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **name**              |            | *view class name*                      | view's name used by Flask to create routing                                                                 |
+| **url**               |            | *view's 'name'*                        | url used to route the view.                                                                                 |
+| **resource_config**   | *required* |                                        | used to retrieve the resource (name of the resource attribute of the flask extension - available in ext.py) |
+| **pid_path**          |            | *pid*                                  | used for accessing the unique identifier of a resource                                                      |
+| **api_endpoint_name** | *required* |                                        | used to execute POST request.                                                                               |
+| **title**             | *required* |                                        | displays a title in the view page.                                                                          |
+| **list_view_name**    | *required* |                                        | name of the resource's list view name, enables  navigation between create modal and list view.              |
+| **form_fields**       | *required* |                                        | fields to be displayed  in the creation form.                                                               |
+| **template**          |            | *"invenio_administration/create.html"* | template to be rendered for the view. Can be overridden by a custom template.                               |
 
 ## Edit View
 
 ### Attributes
 
-| Attribute           | Required   | Default                               | Description                                                                                                 |
-|---------------------|------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| **name**            |            | *view class name*                     | view’s name used internally by Flask                                                                        |
-| **url**             |            | *view's 'name'*                       | url used to route the view.                                                                                 |
-| **resource_config** | *required* |                                       | used to retrieve the resource (name of the resource attribute of the flask extension - available in ext.py) |
-| **pid_path**        |            | *pid_path*                            | used for accessing the unique identifier of a resource                                                      |
-| **api_endpoint**    | *required* |                                       | used to update the resource.                                                                                |
-| **title**           | *required* |                                       | displays a title in the view page.                                                                          |
-| **list_view_name**  | *required* |                                       | name of the resource's list view name, enables  navigation between edit view and list view.                 |
-| **form_fields**     | *required* |                                       | fields to be displayed  in the edit form.                                                                   |
-| **template**        |            | *"invenio_administration/edit.html"*  | template to be rendered for the view. Can be overridden by a custom template.                               |
+| Attribute             | Required   | Default                              | Description                                                                                                 |
+| --------------------- | ---------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **name**              |            | *view class name*                    | view’s name used internally by Flask                                                                        |
+| **url**               |            | *view's 'name'*                      | url used to route the view.                                                                                 |
+| **resource_config**   | *required* |                                      | used to retrieve the resource (name of the resource attribute of the flask extension - available in ext.py) |
+| **pid_path**          |            | *pid_path*                           | used for accessing the unique identifier of a resource                                                      |
+| **api_endpoint_name** | *required* |                                      | used to update the resource.                                                                                |
+| **title**             | *required* |                                      | displays a title in the view page.                                                                          |
+| **list_view_name**    | *required* |                                      | name of the resource's list view name, enables  navigation between edit view and list view.                 |
+| **form_fields**       | *required* |                                      | fields to be displayed  in the edit form.                                                                   |
+| **template**          |            | *"invenio_administration/edit.html"* | template to be rendered for the view. Can be overridden by a custom template.                               |
 
 
 ## Custom view

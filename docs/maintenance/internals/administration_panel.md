@@ -86,7 +86,7 @@ from invenio_administration.views.base import AdminResourceListView
 class OaiPmhListView(AdminResourceListView):
     """Configuration for OAI-PMH sets list view."""
 
-    api_endpoint = "/oaipmh/sets"
+    api_endpoint_name = "oaipmh-server.search"
     name = "OAI-PMH"
     resource_config = "oaipmh_server_resource"
     search_request_headers = {"Accept": "application/json"}
@@ -139,7 +139,7 @@ class OaiPmhCreateView(AdminResourceCreateView):
     url = "/oai-pmh/create"
     resource_config = "oaipmh_server_resource"
     pid_path = "id"
-    api_endpoint = "/oaipmh/sets"
+    api_endpoint_name = "oaipmh-server.search"
     title = "Create OAI-PMH set"
 
     list_view_name = "OAI-PMH"
@@ -173,7 +173,7 @@ class OaiPmhEditView(AdminResourceEditView):
     url = "/oai-pmh/<pid_value>/edit"
     resource_config = "oaipmh_server_resource"
     pid_path = "id"
-    api_endpoint = "/oaipmh/sets"
+    api_endpoint_name = "oaipmh-server.search"
     title = "Edit OAI-PMH set"
 
     list_view_name = "OAI-PMH"
@@ -210,7 +210,7 @@ class OaiPmhDetailView(AdminResourceDetailView):
     """Configuration for OAI-PMH sets detail view."""
 
     url = "/oai-pmh/<pid_value>"
-    api_endpoint = "/oaipmh/sets"
+    api_endpoint_name = "oaipmh-server.search"
     search_request_headers = {"Accept": "application/json"}
     name = "OAI-PMH details"
     resource_config = "oaipmh_server_resource"

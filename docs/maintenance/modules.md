@@ -23,7 +23,6 @@ Below is the list of InvenioRDM modules available on GitHub. This list can be us
 * `idutils` - [GitHub](https://github.com/inveniosoftware/idutils)
 * `invenio-access` - [GitHub](https://github.com/inveniosoftware/invenio-access)
 * `invenio-accounts` - [GitHub](https://github.com/inveniosoftware/invenio-accounts)
-* `invenio-admin` - [GitHub](https://github.com/inveniosoftware/invenio-admin)
 * `invenio-administration` - [GitHub](https://github.com/inveniosoftware/invenio-administration)
 * `invenio-app` - [GitHub](https://github.com/inveniosoftware/invenio-app)
 * `invenio-app-rdm` - [GitHub](https://github.com/inveniosoftware/invenio-app-rdm)
