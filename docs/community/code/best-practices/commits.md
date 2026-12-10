@@ -46,54 +46,72 @@ git rebase --interactive <remote>/master
 #### Message format
 
 We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-specification. The subject line has the form `<type>(<scope>): <description>`,
-where:
+specification. A commit message is structured as follows:
 
-- `type` is e.g. `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, etc.
-- `scope` is optional and indicates the component affected (e.g. `fix(search): ...`).
-- A breaking change is marked with a `!` after the type/scope (e.g. `feat(api)!: ...`)
-  and/or a `BREAKING CHANGE:` footer.
+```
+<type>(<scope>): <description>
 
-In addition, inspired by [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/):
+[optional body]
 
-1. [Separate subject from body with a blank line](https://chris.beams.io/posts/git-commit/#separate)
-2. [Limit the subject line to 50 characters](https://chris.beams.io/posts/git-commit/#limit-50)
-3. Indicate the type and, optionally, the component (scope), followed by a short description
-4. [Do not end the subject line with a period](https://chris.beams.io/posts/git-commit/#end)
-5. [Use the imperative mood in the subject line](https://chris.beams.io/posts/git-commit/#imperative)
-6. [Wrap the body at 72 characters](https://chris.beams.io/posts/git-commit/#wrap-72)
-7. [Use the body to explain what and why vs. how, using bullet points](https://chris.beams.io/posts/git-commit/#why-not-how)
+[optional footer(s)]
+```
 
-**Git signatures**
+**Header**
 
-The only signature we use is ``Co-authored-by`` (see above)
-to provide credit to co-authors.
+- `type` describes the kind of change:
+    - `feat`: a new feature
+    - `fix`: a bug fix
+    - `docs`: documentation only changes
+    - `refactor`: a code change that neither fixes a bug nor adds a feature
+    - `perf`: a code change that improves performance
+    - `test`: adding or correcting tests
+    - `build`: changes to the build system or dependencies
+    - `ci`: changes to the CI configuration
+    - `chore`: other changes that don't modify source or test files
+    - `revert`: reverts a previous commit
+- `scope` is optional and indicates the component affected, e.g. `fix(search): ...`.
+- `description` is a short summary of the change:
+    - use the imperative mood ("add", not "added" or "adds")
+    - start with a lowercase letter
+    - do not end with a period
+- Keep the whole header under 72 characters (aim for 50).
+
+**Body**
+
+- Separate the body from the header with a blank line.
+- Explain **what** and **why** rather than how. Bullet points are welcome.
+- Wrap the body at 72 characters.
+
+**Footers**
+
+- Separate footers from the body with a blank line.
+- Mark breaking changes with a `BREAKING CHANGE: <description>` footer,
+  and/or with a `!` after the type/scope (e.g. `feat(api)!: ...`).
+- Reference issues, e.g. `Closes #123`.
+- Give credit to co-authors with `Co-authored-by: Name <email>`. This is the only
+  Git signature we use.
+
+For more advice on writing good messages, see
+[How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/).
 
 #### Message example
 
 ```
-fix(component): summarize changes in 50 char or less
+feat(search): add sorting by publication date
 
-* More detailed explanatory text, if necessary. Formatted using
-  bullet points, preferably `*`. Wrapped to 72 characters.
+* Add a "publication date" sort option to the records search
+  configuration and expose it in the search UI.
 
 * Explain the problem that this commit is solving. Focus on why you
   are making this change as opposed to how (the code explains that).
   Are there side effects or other unintuitive consequences of this
   change? Here's the place to explain them.
 
-* The blank line separating the summary from the body is critical
-  (unless you omit the body entirely); various tools like `log`,
-  `shortlog` and `rebase` can get confused if you run the two
-  together.
+* Wrap the body at 72 characters.
 
-* Use words like "Adds", "Fixes" or "Breaks" in the listed bullets to help
-  others understand what you did.
-
-* If your commit closes or addresses an issue, you can mention
-  it in any of the bullets after the dot. (closes #XXX) (addresses
-  #YYY)
-
+BREAKING CHANGE: the `sort` query parameter no longer accepts `date`,
+use `publication-date` instead.
+Closes #123
 Co-authored-by: John Doe <john.doe@example.com>
 ```
 
