@@ -13,7 +13,7 @@ DRAFT
 
 ### Privacy-friendly captcha with ALTCHA
 
-InvenioRDM now protects the registration, forgot password and resend confirmation forms with [ALTCHA](https://altcha.org), a privacy-friendly captcha.
+InvenioRDM now protects the registration, forgot password, resend confirmation and external login sign-up forms with [ALTCHA](https://altcha.org), a privacy-friendly captcha.
 
 ALTCHA replaces Google reCAPTCHA:
 
@@ -48,7 +48,7 @@ See the [Geolocation services documentation](../../operate/customize/geolocation
 
 ## Breaking changes
 
-- Google reCAPTCHA is no longer supported and has been replaced by ALTCHA. Your configuration keeps working, but **customized templates** for the registration, forgot password or resend confirmation pages must be updated, otherwise these forms are rejected. See the [upgrade guide](./upgrade-v15.0.md#switch-from-recaptcha-to-altcha).
+- Google reCAPTCHA is no longer supported and has been replaced by ALTCHA. Your configuration keeps working, but **customized templates** for the registration, forgot password, resend confirmation or external login sign-up pages, and custom REST sign-up frontends, must be updated, otherwise these forms are rejected. See the [upgrade guide](./upgrade-v15.0.md#switch-from-recaptcha-to-altcha).
 
 ## Upgrading to v15
 

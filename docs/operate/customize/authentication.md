@@ -513,7 +513,6 @@ def my_registration_form(*args, **kwargs):
             email = None  # remove the email field
             password = None  # remove the password field
             profile = FormField(ProfileForm, separator=".")
-            recaptcha = None  # remove the captcha
             submit = None  # remove submit btn, already defined in the template
             terms_of_use = BooleanField(terms_of_use_text, [validators.required()])  # add the new field
 
@@ -524,7 +523,6 @@ def my_registration_form(*args, **kwargs):
         class OrcidRegistrationForm(_security.confirm_register_form):
             password = None  # remove the password field
             profile = FormField(ProfileForm, separator=".")
-            recaptcha = None  # remove the captcha
             submit = None  # remove submit btn, already defined in the template
             terms_of_use = BooleanField(terms_of_use_text, [validators.required()])  # add the new field
 

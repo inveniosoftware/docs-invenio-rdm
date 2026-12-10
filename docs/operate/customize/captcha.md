@@ -29,6 +29,9 @@ When enabled, ALTCHA protects these forms:
 - Registration (sign up)
 - Forgot password
 - Resend confirmation email
+- Sign-up after an external login, when the user has to fill in a form (e.g. ORCID, which provides no email address)
+
+Users who are registered automatically after an external login (e.g. GitHub, Keycloak, SAML) do not see a captcha: the provider has already authenticated them.
 
 ## Enable ALTCHA
 
@@ -95,12 +98,45 @@ ACCOUNTS_ALTCHA_COST = 10000
 
 ## Customized templates
 
-If you [override the templates](./look-and-feel/templates.md) of the registration, forgot password or resend confirmation pages, your version must:
+If you [override](./look-and-feel/templates.md) any of these templates, your version must support ALTCHA. Otherwise users do not see the widget and the form is rejected.
 
-1. Render the field with `{{ form.altcha() }}`.
-2. Include the `invenio-accounts-altcha` JavaScript and CSS bundles.
+| Template | Your version must |
+|---|---|
+| `invenio_accounts/register_user.html` | Render `form.altcha` and load the script. |
+| `invenio_accounts/forgot_password.html` | Render `form.altcha` and load the script. |
+| `invenio_accounts/send_confirmation.html` | Render `form.altcha` and load the script. |
+| `invenio_oauthclient/signup.html` | Load the script. |
+| `invenio_oauthclient/_macros.html` | Render fields of type `AltchaField` with `{{ field() }}` only, without label or input styling. |
+| `invenio_oauthclient/base.html` | Define a `javascript` block. |
 
-Copy the current template from `invenio_accounts` as a starting point, for example `invenio_accounts/register_user.html`. If you do not do this, users will not see the widget and the form will be rejected.
+To render the field, add this inside the `<form>`, before the submit button:
+
+```jinja
+{%- if form.altcha %}
+  <div class="field{% if form.altcha.errors %} error{% endif %}">
+    {{ form.altcha() }}
+    {%- for error in form.altcha.errors %}
+      <div class="ui pointing red basic label">{{ error }}</div>
+    {%- endfor %}
+  </div>
+{%- endif %}
+```
+
+In the forgot password and resend confirmation pages, the form variable has another name. Use the `render_altcha` macro from `invenio_accounts/_macros.html` and pass it the form, e.g. `{{ render_altcha(forgot_password_form) }}`.
+
+To load the script, add this at the end of the template:
+
+```jinja
+{%- block javascript %}
+  {{ super() }}
+  {%- if config.ACCOUNTS_ALTCHA_ENABLED %}
+    {{ webpack['invenio-accounts-altcha.js'] }}
+  {%- endif %}
+{%- endblock javascript %}
+```
+
+!!! info "Custom REST frontends"
+    The REST sign-up endpoint used after an external login also requires the captcha. Send the solution in the `altcha` field.
 
 ## Upgrading from reCAPTCHA
 
