@@ -45,11 +45,20 @@ git rebase --interactive <remote>/master
 
 #### Message format
 
-Inspired by [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/):
+We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+specification. The subject line has the form `<type>(<scope>): <description>`,
+where:
+
+- `type` is e.g. `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, etc.
+- `scope` is optional and indicates the component affected (e.g. `fix(search): ...`).
+- A breaking change is marked with a `!` after the type/scope (e.g. `feat(api)!: ...`)
+  and/or a `BREAKING CHANGE:` footer.
+
+In addition, inspired by [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/):
 
 1. [Separate subject from body with a blank line](https://chris.beams.io/posts/git-commit/#separate)
 2. [Limit the subject line to 50 characters](https://chris.beams.io/posts/git-commit/#limit-50)
-3. Indicate the component follow by a short description
+3. Indicate the type and, optionally, the component (scope), followed by a short description
 4. [Do not end the subject line with a period](https://chris.beams.io/posts/git-commit/#end)
 5. [Use the imperative mood in the subject line](https://chris.beams.io/posts/git-commit/#imperative)
 6. [Wrap the body at 72 characters](https://chris.beams.io/posts/git-commit/#wrap-72)
@@ -63,7 +72,7 @@ to provide credit to co-authors.
 #### Message example
 
 ```
-component: summarize changes in 50 char or less
+fix(component): summarize changes in 50 char or less
 
 * More detailed explanatory text, if necessary. Formatted using
   bullet points, preferably `*`. Wrapped to 72 characters.
