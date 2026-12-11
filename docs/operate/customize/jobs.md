@@ -6,16 +6,57 @@ _Introduced in v13_
 A job is a wrapper around a `Celery` task that can be scheduled, run on demand, and managed via the administration interface. You can also monitor the execution status of each job, run history, and logs.
 
 ## Scheduler
-The Invenio job system uses a custom Celery task scheduler which requires a separate Celery beat. You can run the custom beat in a separate container or shell like so:
+
+### Running the schedulers in development (standard approach)
+
+In development, `invenio-cli run` starts both Celery beats by default: the **Task Scheduler** and the **Invenio Jobs Scheduler**.
+
+- `invenio-cli run` (equivalent to `invenio-cli run all`, the default) starts both schedulers together with the other services. No extra setup is needed.
+- `invenio-cli run worker` starts the **Celery worker** and, by default, both the **Invenio Jobs Scheduler** and the **Task Scheduler** as well.
+
+The behavior is controlled by the `--celery-schedulers/--no-celery-schedulers` flag of `invenio-cli run [all|worker]`. It decides whether the Celery beats, i.e. the **Invenio Jobs Scheduler** and the **Task Scheduler**, are started. The flag is **enabled by default** (`--celery-schedulers`) for both `all` and `worker`.
+
+If you want to run more workers (for example, an additional auxiliary worker to improve performance), start every additional worker with the `--no-celery-schedulers` flag:
+
+```bash
+invenio-cli run worker --no-celery-schedulers
+```
+
+This starts only the Celery worker, **without the Invenio Jobs Scheduler and without the Task Scheduler**. This is important: running more than one instance of the same scheduler would enqueue every task or job multiple times (duplicate runs).
+
+> **Info:** In the background, `invenio-cli` runs the Celery beat commands shown below, one for each scheduler. You normally do not need to run them yourself.
+
+### The two schedulers
+
+The two schedulers differ in the Celery beat scheduler class they are started with:
+
+| Name | Celery beat started with | What it enqueues | Name in sourcecode (invenio-cli) |
+|------|--------------------------|------------------|------------------|
+| **Task Scheduler** | the default Celery scheduler class | The fixed periodic tasks of the system, such as housekeeping, cleanup, statistics, notifications, indexation, etc. | `run_task_scheduler` |
+| **Invenio Jobs Scheduler** | the custom scheduler class `invenio_jobs.services.scheduler:RunScheduler` | The scheduled jobs stored in the database, which administrators can create, enable, disable and schedule via the administration interface or REST API. | `run_jobs_scheduler` |
+
+> **Note:** What you need running depends on the use case:
+>
+> - **Periodic system tasks** need the **Task Scheduler** and a **Celery worker**.
+> - **Scheduled jobs** need the **Invenio Jobs Scheduler** and a **Celery worker**.
+> - **On-demand jobs** need only a **Celery worker**.
+
+### Alternative: running the schedulers manually
+As a non-standard alternative in development, for example when you do not use `invenio-cli`, you can run each scheduler directly from a terminal, in a separate shell or container.
+
+The **Invenio Jobs Scheduler** is the Celery beat started with the custom scheduler class:
 
 ```bash
 celery -A invenio_app.celery beat -l INFO --scheduler invenio_jobs.services.scheduler:RunScheduler
 ```
 
-The `-l INFO` flag sets the logging level to `INFO`. You can adjust the logging level (e.g., `DEBUG`, `WARNING`, `ERROR`) based on your needs, and the logs will reflect the level you set.
+The **Task Scheduler** is the Celery beat started with the default scheduler class, i.e. the same command without the `--scheduler` option:
 
-!!! note
-    Be sure to run this additional Celery beat scheduler in your production or deployed environments. Without it, scheduled and on-demand jobs will not be executed.
+```bash
+celery -A invenio_app.celery beat -l INFO
+```
+
+The `-l INFO` flag sets the logging level to `INFO`. You can adjust the logging level (e.g., `DEBUG`, `WARNING`, `ERROR`) based on your needs, and the logs will reflect the level you set.
 
 ## How to create a new job
 This guide walks developers through implementing a new job using the engine provided by the `invenio-jobs` module. Jobs are asynchronous tasks that can be triggered from the admin UI or REST API. They run using Celery and support logging, argument validation, and result tracking.
@@ -25,7 +66,7 @@ This guide walks developers through implementing a new job using the engine prov
 - Python development environment set up with InvenioRDM.
 - Understanding of Celery tasks and entry points.
 - Access to an InvenioRDM instance with administrator rights.
-- A **custom Celery scheduler beat** process configured and running, which is required for executing both scheduled and manual jobs.
+- A running **Celery worker**, plus the **Invenio Jobs Scheduler**.
 
 ### 1. Define Your Celery Task
 
